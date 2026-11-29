@@ -5,7 +5,16 @@ namespace SunnySideUp\EmailReminder\Api;
 use Pelago\Emogrifier\CssInliner;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Config\Config;
-use SilverStripe\View\ViewableData;
+
+/**
+  * ### @@@@ START REPLACEMENT @@@@ ###
+  * WHY: automated upgrade
+  * OLD: SilverStripe\View\ViewableData
+  * NEW: SilverStripe\Model\ModelData ...  (COMPLEX)
+  * EXP: Removed deprecated class SilverStripe\View\ViewableData - renamed to ModelData. See: https://docs.silverstripe.org/en/6/changelogs/6.0.0/
+  * ### @@@@ STOP REPLACEMENT @@@@ ###
+  */
+use SilverStripe\Model\ModelData;
 
 class EmailReminderEmogrifier extends ViewableData
 {
