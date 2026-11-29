@@ -5,21 +5,13 @@ namespace SunnySideUp\EmailReminder\Api;
 use SilverStripe\Control\Director;
 use SilverStripe\ORM\DataObject;
 
-/**
-  * ### @@@@ START REPLACEMENT @@@@ ###
-  * WHY: automated upgrade
-  * OLD: SilverStripe\View\ViewableData
-  * NEW: SilverStripe\Model\ModelData ...  (COMPLEX)
-  * EXP: Removed deprecated class SilverStripe\View\ViewableData - renamed to ModelData. See: https://docs.silverstripe.org/en/6/changelogs/6.0.0/
-  * ### @@@@ STOP REPLACEMENT @@@@ ###
-  */
 use SilverStripe\Model\ModelData;
 
 use SilverStripe\Core\Config\Config;
 use SunnySideUp\EmailReminder\Email\EmailReminderMailer;
 use SunnySideUp\EmailReminder\Interfaces\EmailReminderReplacerClassInterface;
 
-class EmailReminderReplacerClassBase extends ViewableData implements EmailReminderReplacerClassInterface
+class EmailReminderReplacerClassBase extends ModelData implements EmailReminderReplacerClassInterface
 {
 
     private static $replace_array = [];
