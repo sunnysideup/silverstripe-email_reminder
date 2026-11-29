@@ -23,7 +23,7 @@
   ],
   "require": {
     "pelago/emogrifier": "^v7.0.0",
-    "silverstripe/cms": "^4 || ^5",
+    "silverstripe/cms": "^6.0",
     "sunnysideup/sanitise-class-name": "dev-main",
     "sunnysideup/yes-no-any-filter": "dev-main"
   },
