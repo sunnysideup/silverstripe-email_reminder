@@ -27,7 +27,7 @@
     "sunnysideup/sanitise-class-name": "5.x-dev",
     "sunnysideup/yes-no-any-filter": "5.x-dev"
   },
-  "extra": [],
+  "extra": {},
   "autoload": {
     "psr-4": {
       "SunnySideUp\\EmailReminder\\": "src/"
