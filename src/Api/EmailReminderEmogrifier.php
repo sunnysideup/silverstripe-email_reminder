@@ -5,9 +5,10 @@ namespace SunnySideUp\EmailReminder\Api;
 use Pelago\Emogrifier\CssInliner;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Config\Config;
-use SilverStripe\View\ViewableData;
 
-class EmailReminderEmogrifier extends ViewableData
+use SilverStripe\Model\ModelData;
+
+class EmailReminderEmogrifier extends ModelData
 {
     private static $css_file = 'vendor/sunnysideup/email_reminder/client/css/example.css';
 

@@ -6,17 +6,19 @@ use SilverStripe\Control\Email\Email;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\ORM\DataObject;
-use SilverStripe\View\ArrayData;
+
+use SilverStripe\Model\Data\ArrayData;
 use SilverStripe\View\Parsers\ShortcodeParser;
 use SilverStripe\View\SSViewer;
-use SilverStripe\View\ViewableData;
+
+use SilverStripe\Model\ModelData;
 use SunnySideUp\EmailReminder\Interfaces\EmailReminderMailOutInterface;
 use SunnySideUp\EmailReminder\Interfaces\EmailReminderReplacerClassInterface;
 use SunnySideUp\EmailReminder\Model\EmailReminderEmailRecord;
 use SunnySideUp\EmailReminder\Model\EmailReminderNotificationSchedule;
 use Exception;
 
-class EmailReminderMailOut extends ViewableData implements EmailReminderMailOutInterface
+class EmailReminderMailOut extends ModelData implements EmailReminderMailOutInterface
 {
     protected $testOnly = false;
 

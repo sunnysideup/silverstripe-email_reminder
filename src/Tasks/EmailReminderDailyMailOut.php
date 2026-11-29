@@ -3,10 +3,11 @@
 namespace SunnySideUp\EmailReminder\Tasks;
 
 use SilverStripe\Control\Email\Email;
-use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Dev\BuildTask;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Input\InputInterface;
 use SilverStripe\ORM\DB;
 use SunnySideUp\EmailReminder\Model\EmailReminderNotificationSchedule;
 
@@ -16,11 +17,11 @@ class EmailReminderDailyMailOut extends BuildTask
 
     protected $testOnly = false;
 
-    private static $segment = 'email-reminder-daily-mail-out';
+    private static string $commandName = 'email-reminder-daily-mail-out';
 
-    protected $title = 'Email Reminder Daily Mail Out';
+    protected string $title = 'Email Reminder Daily Mail Out';
 
-    protected $description = 'Send out daily email reminders';
+    protected static string $description = 'Send out daily email reminders';
 
 
     public function setVerbose($b)
@@ -46,12 +47,12 @@ class EmailReminderDailyMailOut extends BuildTask
      * days after 7
      * min: current date - 7
      * max current date - 7 - grace days
-     *
-     * @param HTTPRequest $request
      */
-    public function run($request)
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         $this->runAll();
+
+        return 0;
     }
 
     protected function runAll()

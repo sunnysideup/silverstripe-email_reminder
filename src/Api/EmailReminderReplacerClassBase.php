@@ -4,13 +4,14 @@ namespace SunnySideUp\EmailReminder\Api;
 
 use SilverStripe\Control\Director;
 use SilverStripe\ORM\DataObject;
-use SilverStripe\View\ViewableData;
+
+use SilverStripe\Model\ModelData;
 
 use SilverStripe\Core\Config\Config;
 use SunnySideUp\EmailReminder\Email\EmailReminderMailer;
 use SunnySideUp\EmailReminder\Interfaces\EmailReminderReplacerClassInterface;
 
-class EmailReminderReplacerClassBase extends ViewableData implements EmailReminderReplacerClassInterface
+class EmailReminderReplacerClassBase extends ModelData implements EmailReminderReplacerClassInterface
 {
 
     private static $replace_array = [];

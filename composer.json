@@ -23,11 +23,11 @@
   ],
   "require": {
     "pelago/emogrifier": "^v7.0.0",
-    "silverstripe/cms": "^4 || ^5",
-    "sunnysideup/sanitise-class-name": "5.x-dev",
-    "sunnysideup/yes-no-any-filter": "5.x-dev"
+    "silverstripe/cms": "^6.0",
+    "sunnysideup/sanitise-class-name": "dev-main",
+    "sunnysideup/yes-no-any-filter": "dev-main"
   },
-  "extra": [],
+  "extra": {},
   "autoload": {
     "psr-4": {
       "SunnySideUp\\EmailReminder\\": "src/"
