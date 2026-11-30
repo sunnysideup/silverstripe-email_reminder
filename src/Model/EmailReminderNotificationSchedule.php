@@ -433,7 +433,7 @@ class EmailReminderNotificationSchedule extends DataObject
         $niceTitle = $this->EmailSubject . ' // send ';
         $niceTitle .= $this->IsImmediate() ? $this->BeforeAfter : $this->Days . ' days ' . $this->BeforeAfter . ' Expiration Date';
 
-        return $this->Code . ' - ' . $this->hasValidDataObjectFields() ? $niceTitle : 'uncompleted';
+        return $this->Code . ' - ' . ($this->hasValidDataObjectFields() ? $niceTitle : 'uncompleted');
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace SunnySideUp\EmailReminder\Api;
 
 use SilverStripe\TemplateEngine\SSTemplateEngine;
+use SilverStripe\View\ViewLayerData;
 use SilverStripe\Control\Email\Email;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Injector\Injector;
@@ -103,9 +104,7 @@ class EmailReminderMailOut extends ModelData implements EmailReminderMailOutInte
     {
         return ShortcodeParser::get_active()
             ->parse(
-                $record->RenderWith(
-                    SSTemplateEngine::renderString($content)
-                )
+                (new SSTemplateEngine())->renderString($content, ViewLayerData::create($record))
             )
         ;
     }
