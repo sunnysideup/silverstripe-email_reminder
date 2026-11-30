@@ -2,9 +2,8 @@
 
 namespace SunnySideUp\EmailReminder\Tasks;
 
-use SilverStripe\Control\Email\Email;
+use Symfony\Component\Console\Command\Command;
 use SilverStripe\Core\Config\Config;
-use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Dev\BuildTask;
 use SilverStripe\PolyExecution\PolyOutput;
 use Symfony\Component\Console\Input\InputInterface;
@@ -52,7 +51,7 @@ class EmailReminderDailyMailOut extends BuildTask
     {
         $this->runAll();
 
-        return 0;
+        return Command::SUCCESS;
     }
 
     protected function runAll()

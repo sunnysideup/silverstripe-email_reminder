@@ -2,6 +2,7 @@
 
 namespace SunnySideUp\EmailReminder\Api;
 
+use SilverStripe\TemplateEngine\SSTemplateEngine;
 use SilverStripe\Control\Email\Email;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Injector\Injector;
@@ -9,7 +10,6 @@ use SilverStripe\ORM\DataObject;
 
 use SilverStripe\Model\Data\ArrayData;
 use SilverStripe\View\Parsers\ShortcodeParser;
-use SilverStripe\View\SSViewer;
 
 use SilverStripe\Model\ModelData;
 use SunnySideUp\EmailReminder\Interfaces\EmailReminderMailOutInterface;
@@ -104,7 +104,7 @@ class EmailReminderMailOut extends ModelData implements EmailReminderMailOutInte
         return ShortcodeParser::get_active()
             ->parse(
                 $record->RenderWith(
-                    SSViewer::fromString($content)
+                    SSTemplateEngine::renderString($content)
                 )
             )
         ;
@@ -184,7 +184,7 @@ class EmailReminderMailOut extends ModelData implements EmailReminderMailOutInte
         $subject = $reminder->EmailSubject;
         $emailContent = $reminder->Content;
         $replacerObject = $this->getReplacerObject();
-        if (null !== $replacerObject) {
+        if ($replacerObject instanceof EmailReminderReplacerClassInterface) {
             $emailContent = $replacerObject->replace($reminder, $record, $emailContent);
             $subject = $replacerObject->replace($reminder, $record, $subject);
         }
@@ -201,11 +201,7 @@ class EmailReminderMailOut extends ModelData implements EmailReminderMailOutInte
 
         // $email_body = $record->renderWith(SSViewer::fromString($reminder->Content));
         // echo $record->renderWith('SunnySideUp/EmailReminder/Email/EmailReminderStandardTemplate');//$email_body;
-        $email = new Email(
-            $reminder->EmailFrom,
-            $email,
-            $subject
-        );
+        $email = Email::create($reminder->EmailFrom, $email, $subject);
         // $Cc = '';
         // $Bcc = '';
         $otherEmails = [];
@@ -213,7 +209,7 @@ class EmailReminderMailOut extends ModelData implements EmailReminderMailOutInte
         foreach ($carbonCopyFields as $recordMethod => $emailMethod) {
             if ($recordMethod) {
                 $array = (array) $record->$recordMethod();
-                if (! empty($array)) {
+                if ($array !== []) {
                     $email->$emailMethod($array);
                     $otherEmails[$emailMethod] = $array;
                 }
@@ -228,7 +224,7 @@ class EmailReminderMailOut extends ModelData implements EmailReminderMailOutInte
         try {
             $email->send();
             $outcome = true;
-        } catch (Exception $e) {
+        } catch (Exception) {
             $outcome = false;
         }
 
@@ -237,7 +233,7 @@ class EmailReminderMailOut extends ModelData implements EmailReminderMailOutInte
         $log->HasTried = true;
         $log->Result = (bool) $outcome;
         $log->Subject = $subject;
-        $log->EmailContent = $email->getBody()?->bodyToString();
+        $log->EmailContent = $email->getBody()->bodyToString();
         $log->EmailCc = implode(', ', $otherEmails['setCc'] ?? []);
         $log->EmailBcc = implode(', ', $otherEmails['setBcc'] ?? []);
         $log->write();

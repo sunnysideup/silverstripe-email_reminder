@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace SunnySideUp\EmailReminder\Interfaces;
 
 use SilverStripe\ORM\DataObject;
