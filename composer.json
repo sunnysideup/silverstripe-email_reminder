@@ -25,7 +25,8 @@
     "pelago/emogrifier": "^v7.0.0",
     "silverstripe/cms": "^6.0",
     "sunnysideup/sanitise-class-name": "dev-main",
-    "sunnysideup/yes-no-any-filter": "dev-main"
+    "sunnysideup/yes-no-any-filter": "dev-main",
+    "silverstripe/framework": "^6.3.10"
   },
   "extra": {},
   "autoload": {
