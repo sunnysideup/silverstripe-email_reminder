@@ -74,3 +74,8 @@ The task to run is `dev/tasks/email-reminder-daily-mail-out`. A few things to re
  * theme-ing may not work / work differently from command line
  * In the `EmailReminder_NotificationSchedule` you can set up test emails.
  * Not sure how to set up a cron job? Google it.
+
+## Outstanding issues (Silverstripe 6 review)
+- src/Tasks/EmailReminderDailyMailOut.php: still uses `DB::alteration_message` instead of PolyOutput (minor).
+- src/Model/EmailReminderNotificationSchedule.php: `DateField`/`DataObject` values are interpolated into SQL; they are only validated against dropdown options, and only CMS users with the permission can set them (minor).
+- composer.json: `sunnysideup/cms-edit-link-field` was used but not required; added as `dev-main`, confirm it is SS6 compatible (minor).

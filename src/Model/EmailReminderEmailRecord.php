@@ -96,7 +96,7 @@ class EmailReminderEmailRecord extends DataObject
         return self::$singular_name;
     }
 
-    public function i18n_plural_name()
+    public function plural_name()
     {
         return self::$plural_name;
     }

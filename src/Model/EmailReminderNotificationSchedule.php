@@ -2,13 +2,13 @@
 
 namespace SunnySideUp\EmailReminder\Model;
 
+use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Control\Director;
 use SilverStripe\Control\Email\Email;
 use SilverStripe\Core\ClassInfo;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Forms\CheckboxField;
-use SilverStripe\Forms\DateField;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\GridField\GridFieldAddExistingAutocompleter;
@@ -433,7 +433,7 @@ class EmailReminderNotificationSchedule extends DataObject
         $niceTitle = $this->EmailSubject . ' // send ';
         $niceTitle .= $this->IsImmediate() ? $this->BeforeAfter : $this->Days . ' days ' . $this->BeforeAfter . ' Expiration Date';
 
-        return $this->Code . ' - ' . $this->hasValidDataObjectFields() ? $niceTitle : 'uncompleted';
+        return $this->Code . ' - ' . ($this->hasValidDataObjectFields() ? $niceTitle : 'uncompleted');
     }
 
     /**
@@ -452,7 +452,7 @@ class EmailReminderNotificationSchedule extends DataObject
         return $this->EmailFrom && $this->EmailSubject && $this->Content;
     }
 
-    public function validate()
+    public function validate(): ValidationResult
     {
         $valid = parent::validate();
         if ($this->exists()) {
@@ -672,8 +672,8 @@ class EmailReminderNotificationSchedule extends DataObject
                 $fieldLabels = $object->fieldLabels();
                 foreach ($allOptions as $fieldName => $fieldType) {
                     foreach ($fieldTypeMatchArray as $matchString) {
-                        if ((false !== strpos($fieldType, $matchString)) || '*' === $matchString) {
-                            $label = isset($fieldLabels[$fieldName]) ? $fieldLabels[$fieldName] : $fieldName;
+                        if ((str_contains($fieldType, $matchString)) || '*' === $matchString) {
+                            $label = $fieldLabels[$fieldName] ?? $fieldName;
                             $array[$fieldName] = $label;
                         }
                     }

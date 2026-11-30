@@ -25,12 +25,16 @@
     "pelago/emogrifier": "^v7.0.0",
     "silverstripe/cms": "^6.0",
     "sunnysideup/sanitise-class-name": "dev-main",
-    "sunnysideup/yes-no-any-filter": "dev-main"
+    "sunnysideup/yes-no-any-filter": "dev-main",
+    "silverstripe/framework": "^6.3.10"
   },
   "extra": {},
   "autoload": {
     "psr-4": {
       "SunnySideUp\\EmailReminder\\": "src/"
     }
+  },
+  "suggest": {
+    "sunnysideup/cms-edit-link-field": "Moved to \"suggest\" by the upgrader because composer could not resolve it (it can not be installed together with the other requirements). Was dev-main in require. Fix it by hand, then run: composer require sunnysideup/cms-edit-link-field:dev-main"
   }
 }

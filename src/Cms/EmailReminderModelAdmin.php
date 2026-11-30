@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace SunnySideUp\EmailReminder\Cms;
 
 use SilverStripe\Admin\ModelAdmin;

@@ -2,13 +2,13 @@
 
 namespace SunnySideUp\EmailReminder\Tasks;
 
-use SilverStripe\Control\Email\Email;
+use Symfony\Component\Console\Command\Command;
 use SilverStripe\Core\Config\Config;
-use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Dev\BuildTask;
 use SilverStripe\PolyExecution\PolyOutput;
 use Symfony\Component\Console\Input\InputInterface;
 use SilverStripe\ORM\DB;
+use SunnySideUp\EmailReminder\Api\EmailReminderMailOut;
 use SunnySideUp\EmailReminder\Model\EmailReminderNotificationSchedule;
 
 class EmailReminderDailyMailOut extends BuildTask
@@ -52,7 +52,7 @@ class EmailReminderDailyMailOut extends BuildTask
     {
         $this->runAll();
 
-        return 0;
+        return Command::SUCCESS;
     }
 
     protected function runAll()
@@ -95,7 +95,7 @@ class EmailReminderDailyMailOut extends BuildTask
                     }
                 }
             } else {
-                $limit = Config::inst()->get(EmailReminderDailyMailOut::class, 'daily_limit');
+                $limit = Config::inst()->get(EmailReminderMailOut::class, 'daily_limit');
                 $records = $reminder->CurrentRecords()->limit($limit);
                 if ($this->verbose) {
                     DB::alteration_message('... Sending our real emails' . $records->count(), 'edited');
