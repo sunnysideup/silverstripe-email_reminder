@@ -104,7 +104,7 @@ class EmailReminderMailOut extends ModelData implements EmailReminderMailOutInte
     {
         return ShortcodeParser::get_active()
             ->parse(
-                (new SSTemplateEngine())->renderString($content, ViewLayerData::create($record))
+                SSTemplateEngine::create()->renderString($content, ViewLayerData::create($record))
             )
         ;
     }
